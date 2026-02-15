@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لـ زهراء 💗</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(to bottom,#ff9ecf,#ff4da6);
+  text-align:center;
+  color:white;
+  overflow:hidden;
+}
+
+.card{
+  margin-top:50px;
+  padding:20px;
+}
+
+img{
+  width:260px;
+  border-radius:20px;
+  box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+.btn{
+  margin-top:20px;
+  padding:12px 30px;
+  background:#ff1493;
+  border:none;
+  border-radius:30px;
+  font-size:20px;
+  color:white;
+  cursor:pointer;
+}
+
+.play{
+  background:#fff;
+  color:#ff1493;
+  font-weight:bold;
+}
+
+.heart{
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c2a0d7b.mp3" type="audio/mpeg">
+</audio>
+
+<div id="page1" class="card">
+  <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7">
+  <h2>انتِ زهراء؟ 🤍</h2>
+
+  <button class="btn play" onclick="playMusic()">▶️ تشغيل الأغنية</button><br>
+
+  <button class="btn" onclick="next(1)">نعم</button>
+</div>
+
+<div id="page2" class="card" style="display:none">
+  <img src="https://images.unsplash.com/photo-1504198266285-165a3a0b6d6e">
+  <h3>اريد اسئلج سوال 🥺</h3>
+  <button class="btn" onclick="next(2)">اسئل حبيبي</button>
+</div>
+
+<div id="page3" class="card" style="display:none">
+  <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7">
+  <h3>بس مستحي منج حياتي 😅</h3>
+  <button class="btn" onclick="next(3)">اسئل يعمري</button>
+</div>
+
+<div id="page4" class="card" style="display:none">
+  <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2">
+  <h3>تحبين محمد لو لا؟ 😏</h3>
+  <button class="btn" onclick="next(4)">اي اموت عليه ❤️</button>
+</div>
+
+<div id="page5" class="card" style="display:none">
+  <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+  <h3>
+  حبيبتي زهراء 💗  
+  انتي مو بس حب… انتي روحي واماني وكل شي حلو بحياتي.  
+  عيونج وطن وابتسامتج امان،  
+  ووجودج بحياتي نعمة احمد الله عليها كل يوم.  
+  احبج اكثر من كل كلام ينكتب 🤍
+  </h3>
+</div>
+
+<script>
+function playMusic(){
+  document.getElementById("music").play();
+}
+
+function next(num){
+  document.getElementById("page"+num).style.display="none";
+  document.getElementById("page"+(num+1)).style.display="block";
+}
+
+// قلوب
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
